@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	<canvas width="800" height="600"></canvas>
+	<script>
+		const canvas = document.querySelector('canvas')
+		const ctx = canvas.getContext('2d');
+		let activeClick = false;
+		let x1, x2, y1, y2;
+		canvas.addEventListener('click', (e) => {
+			if(!activeClick) {
+				activeClick = true;
+				ctx.beginPath();
+				ctx.moveTo(e.offsetX, e.offsetY);
+				x1 = e.offsetX;
+				y1 = e.offsetY;
+			} else if(activeClick) {
+				activeClick = false;
+				ctx.lineTo(e.offsetX, e.offsetY);
+				x2 = e.offsetX;
+				y2 = e.offsetY;
+				ctx.closePath();
+				ctx.stroke();
+
+				let x, y;
+				let w = Math.abs(x1-x2);
+				let h = Math.abs(y1-y2);
+				if(x1 < x2){
+					x = x1 + w/2;
+				}
+				if(y1 < y2){
+					y = y1 + h/2;
+				}
+				if(x1 > x2){
+					x = x1 - w/2;
+				}
+				if(y1 > y2){
+					y = y1 - h/2;
+				}
+				ctx.beginPath();
+				ctx.arc(x, y, Math.sqrt(w*w + h*h)/2, 0, Math.PI*2);
+				ctx.closePath();
+				ctx.stroke();
+			}
+
+		});
+	</script>
+</body>
+</html>

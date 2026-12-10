@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		body{
+			margin: 0;
+		}
+		#canvas{
+			background: black;
+		}
+	</style>
+</head>
+<body>
+	<canvas id="canvas" width="800" height="600"></canvas>
+	<script>
+		
+		const canvas = document.querySelector('#canvas');
+		const context = canvas.getContext('2d');
+
+		let r = 20;
+		let xSpeed = 0, ySpeed = 0;
+		let paddleWidth = 200;
+		let paddleHeight = 20;
+		let paddlePosX = canvas.width/2 - paddleWidth/2;
+		let paddlePosY = canvas.height - paddleHeight;
+		let x = canvas.width/2, y = paddlePosY - r;
+		let gameStart = false;
+		let shapes = [];
+
+		function initShapes() {
+			let shapeW = 70, shapeH = 20, shapeX = 5, shapeY = 0;
+			for(let i = 0; i < 10; i ++){
+				shapes.push({
+					x: shapeX,
+					y: shapeY,
+					w: shapeW,
+					h: shapeH,
+					color: Math.floor(Math.random()*255*255*255).toString(16).padStart(6, '0'),
+					active: true
+				});
+				shapeX = shapeX + shapeW + 10; 
+			}
+		}
+		initShapes();
+
+		function drawShapes(){
+			shapes.forEach(item => {
+				if(item.active){
+					context.fillStyle = '#' + item.color;
+					context.beginPath();
+					context.rect(item.x, item.y, item.w, item.h);
+					context.closePath();
+					context.fill();
+				}
+
+			});
+		}
+		canvas.addEventListener('mousemove', (e) => {
+			paddlePosX = e.x - paddleWidth/2;
+			if(gameStart == false) {
+				x = e.x;
+			}
+		});
+		canvas.addEventListener('click', (e) => {
+			if(gameStart == false){
+				init();
+				gameStart = true;
+			} 
+		});
+
+		let game = setInterval(() => { 
+			context.clearRect(0, 0, canvas.width, canvas.height);
+			ball();
+			player();
+			drawShapes();
+		}, 1000/60);
+
+		function init() {
+			xSpeed = Math.random()*2 > 0.99 ? 5 : -5;
+			ySpeed = -8;
+		}
+		function player() {
+			context.fillStyle = 'blue';
+			context.beginPath();
+			context.rect(paddlePosX, paddlePosY, paddleWidth, paddleHeight);
+			context.closePath();
+			context.fill();
+		}
+		function ball() {
+			x = x + xSpeed;
+			y = y + ySpeed;
+
+			if(y + r >= canvas.height - paddleHeight/2) {
+				if(x + r >= paddlePosX && x - r <= paddlePosX + paddleWidth) {
+					ySpeed = -ySpeed;
+				} else {
+					alert('Game Over');
+					clearInterval(game);
+				}
+			}
+
+			if(y - r <= 20){
+				shapes.forEach(item => {
+					if(x + r >= item.x && x - r <= item.x + item.w) {
+						if(item.active == true){
+							item.active = false;
+							ySpeed = -ySpeed;
+						}
+					}
+				})
+			}
+			if(y - r <= 0){
+				ySpeed = -ySpeed;
+			}
+			if(x + r >= canvas.width || x - r <= 0) {
+				xSpeed = -xSpeed;
+			}
+
+			context.fillStyle = 'green';
+			context.beginPath();
+			context.arc(x, y, r, 0, Math.PI*2);
+			context.closePath();
+			context.fill();
+		}
+
+	</script>
+</body>
+</html>

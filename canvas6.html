@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+	<style>
+		body{
+			margin: 0;
+		}
+		#canvas{
+			background: black;
+		}
+	</style>
+</head>
+<body>
+	<canvas id="canvas" width="800" height="600"></canvas>
+	<script>
+		
+		const canvas = document.querySelector('#canvas');
+		const context = canvas.getContext('2d');
+
+		let x = 50, y = 50, r = 20, x2 = 70, y2 = 400, r2 = 45;
+		let xSpeed = 1, ySpeed = -1;
+		let xSpeed2 = -1, ySpeed2 = 1;
+		
+		context.fillStyle = 'green';
+		context.beginPath();
+		context.arc(x, y, r, 0, Math.PI*2);
+		context.closePath();
+		context.fill();
+
+		context.fillStyle = 'gold';
+		context.beginPath();
+		context.arc(x2, y2, r2, 0, Math.PI*2);
+		context.closePath();
+		context.fill();
+
+		setInterval(() => { 
+			x = x + xSpeed;
+			y = y + ySpeed;
+			x2 = x2 + xSpeed2;
+			y2 = y2 + ySpeed2;
+
+			let hypotenuse = Math.sqrt(Math.pow(x-x2, 2) + Math.pow(y-y2, 2));
+			console.log(hypotenuse);
+			if(r + r2 >= hypotenuse) {
+				ySpeed = xSpeed = ySpeed2 = xSpeed2 = 0;
+			}
+
+			if(y + r >= canvas.height - r/4 || y - r <= 0) {
+				ySpeed = -ySpeed;
+			}
+
+			if(x + r >= canvas.width || x - r <= 0) {
+				xSpeed = -xSpeed;
+			}
+
+			context.clearRect(0, 0, canvas.width, canvas.height);
+			context.fillStyle = 'green';
+			context.beginPath();
+			context.arc(x, y, r, 0, Math.PI*2);
+			context.closePath();
+			context.fill();
+			// vtora okryjnost
+			
+			if(y2 + r2 >= canvas.height - r/4 || y2 - r2 <= 0) {
+				ySpeed2 = -ySpeed2;
+			}
+
+			if(x2 + r2 >= canvas.width || x2 - r2 <= 0) {
+				xSpeed2 = -xSpeed2;
+			}
+			// bez clearrect 
+			context.fillStyle = 'gold';
+			context.beginPath();
+			context.arc(x2, y2, r2, 0, Math.PI*2);
+			context.closePath();
+			context.fill();
+			
+		}, 1000/60)
+	</script>
+</body>
+</html>
