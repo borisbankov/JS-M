@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function(){
+      var canvas = document.getElementById('canvasId');
+      var context = canvas.getContext("2d");
+ 
+      let shapes = [];
+      canvas.addEventListener('click', (e) => {
+        let color = `rgb( ${Math.floor(Math.random()*(255 - 50 + 1) + 50)},  
+                                ${Math.floor(Math.random()*(255 - 50 + 1) + 50)}, 
+                                ${Math.floor(Math.random()*(255 - 50 + 1) + 50)})`;
+        let width = Math.floor(Math.random()*(150 - 5 + 1) + 5);
+        let height = Math.floor(Math.random()*(150 - 5 + 1) + 5);
+
+       
+        context.clearRect(0, 0, canvas.width, canvas.height);
+
+        shapes.forEach(item => {
+            context.fillStyle = item.c;                   
+            context.fillRect(Math.floor(Math.random()*651), Math.floor(Math.random()*451), item.w, item.h);
+        }); // do tuk izchistvame platnoto i risuvame vsi4ki stari figuri ot masiva
+
+        shapes.push({x: mouse_player1(e).cursor_x, // x: e.offsetX
+                     y: mouse_player1(e).cursor_y, // y: e.offsetY
+                     w: width, 
+                     h: height,
+                     c: color
+                  }); // dobavqme nova figura, kydeto e kliknato
+
+        context.fillStyle = shapes[shapes.length-1].c;                  
+        context.fillRect(shapes[shapes.length-1].x, 
+                         shapes[shapes.length-1].y, 
+                         shapes[shapes.length-1].w, 
+                         shapes[shapes.length-1].h);
+        // risuvame poslednata figura ot masiva (novata) 
+      });
+
+      function mouse_player1(evt){
+          var rect = canvas.getBoundingClientRect(); // взима позицията на платното в документа, в случай, че то не започва от горния ляв ъгъл
+          var mouseX = evt.clientX - rect.left; // позицията на курсора по хоризонтала
+          var mouseY = evt.clientY - rect.top; // позиията на курсора по вертикала
+          return {
+              cursor_x: mouseX,
+              cursor_y: mouseY,
+          } // фунцкията връша два параметъра, cursor_x и cursor_y
+      }
+      
+    });
+  </script>
+  <style type="text/css">
+  #canvasId{
+    background: black;
+  }
+  </style>
+</head>
+<body>
+  <canvas width="800" height="600" id="canvasId"></canvas>
+</body>
+</html>

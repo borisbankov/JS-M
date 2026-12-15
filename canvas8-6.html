@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () =>{
+            let canvas = document.getElementById('canvasId');
+            let context = canvas.getContext("2d");  
+ 
+            let x = y = Math.floor(Math.random()*750);
+            context.strokeStyle = 'white';
+            context.beginPath();
+            context.moveTo(x, y);
+
+            document.addEventListener('keydown', (e) => {
+                if(e.code == 'KeyW') {
+                    y = y - 15;
+                }
+                if(e.code == 'KeyS') {
+                    y = y + 15;
+                }
+                if(e.code == 'KeyD') {
+                    x = x + 15;
+                }
+                if(e.code == 'KeyA') {
+                    x = x - 15;
+                }
+                context.lineTo(x, y);
+                context.closePath();
+                context.stroke();
+
+                context.beginPath();
+                context.moveTo(x, y);
+
+                // context.lineTo(5, 10);
+                // context.lineTo(105, 200);
+                // context.lineTo(33, 60);
+                // context.lineTo(65, 80);
+            });
+        });
+ 
+    </script>
+    <style>
+        canvas{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <canvas width="800" height="800" id="canvasId"></canvas>
+</body>
+</html>

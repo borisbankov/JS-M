@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () =>{
+            let canvas = document.getElementById('canvasId');
+            let context = canvas.getContext("2d");  
+ 
+            
+            context.fillStyle = 'white';
+
+            for(let k = 0; k < 4; k++){
+                let x = 400, y = 50, r = 20;
+
+                for (var i = 0; i < 5; i++) {
+                    context.beginPath();
+                    context.arc(x, y, r, 0, Math.PI*2);
+                    context.closePath();
+                    context.fill();
+                    x = x + 50;
+                    y = y + 50;
+                }
+                context.translate(400, 300);
+                context.rotate(90 * (k + 1) * Math.PI/180);
+                context.translate(-400, -300);
+            }
+            
+
+        });
+ 
+    </script>
+    <style>
+        canvas{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <canvas width="800" height="800" id="canvasId"></canvas>
+</body>
+</html>

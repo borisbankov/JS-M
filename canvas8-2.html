@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () =>{
+            let canvas = document.getElementById('canvasId');
+            let context = canvas.getContext("2d");  
+ 
+            canvas.addEventListener('click', (e) => {
+                let r = Math.floor(Math.random()*(100 - 50 + 1) + 50);
+
+                let color = `rgb( ${Math.floor(Math.random()*(255 - 50 + 1) + 50)},  
+                                ${Math.floor(Math.random()*(255 - 50 + 1) + 50)}, 
+                                ${Math.floor(Math.random()*(255 - 50 + 1) + 50)})`;
+    
+                context.fillStyle = color;                   
+                context.beginPath();
+                context.arc(e.offsetX, e.offsetY, r, 0, Math.PI*2);
+                context.closePath();
+                context.fill();
+            });
+        });    
+               
+    </script>
+    <style>
+        canvas{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <canvas width="800" height="800" id="canvasId"></canvas>
+</body>
+</html>

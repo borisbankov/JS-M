@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () =>{
+            let canvas = document.getElementById('canvasId');
+            let context = canvas.getContext("2d");  
+ 
+            let x = 400, y = 50, r = 20;
+            context.fillStyle = 'white';
+
+            for (var i = 0; i < 5; i++) {
+                context.beginPath();
+                context.arc(x, y, r, 0, Math.PI*2);
+                context.closePath();
+                context.fill();
+                x = x + 50;
+                y = y + 50;
+            }
+            
+            for (var i = 0; i < 5; i++) {
+                context.beginPath();
+                context.arc(x, y, r, 0, Math.PI*2);
+                context.closePath();
+                context.fill();
+                x = x - 50;
+                y = y + 50;
+            }
+            for (var i = 0; i < 5; i++) {
+                context.beginPath();
+                context.arc(x, y, r, 0, Math.PI*2);
+                context.closePath();
+                context.fill();
+                x = x - 50;
+                y = y - 50;
+            }
+            for (var i = 0; i < 5; i++) {
+                context.beginPath();
+                context.arc(x, y, r, 0, Math.PI*2);
+                context.closePath();
+                context.fill();
+                x = x + 50;
+                y = y - 50;
+            }
+            x = 400, y = 50;
+            context.fillStyle = 'red';
+            context.beginPath();
+            context.arc(x, y, r, 0, Math.PI*2);
+            context.closePath();
+            context.fill();
+        });
+ 
+    </script>
+    <style>
+        canvas{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <canvas width="800" height="800" id="canvasId"></canvas>
+</body>
+</html>

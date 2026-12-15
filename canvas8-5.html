@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function(){
+      var canvas = document.getElementById('canvasId');
+      var context = canvas.getContext("2d");
+
+      let shapes = [];
+      
+      for(let i = 0; i < 10; i++){
+        let color = `rgb( ${Math.floor(Math.random()*(255 - 50 + 1) + 50)},  
+                        ${Math.floor(Math.random()*(255 - 50 + 1) + 50)}, 
+                        ${Math.floor(Math.random()*(255 - 50 + 1) + 50)})`;
+        let w = Math.floor(Math.random()*(100 - 50 + 1) + 50);
+        let h = Math.floor(Math.random()*(100 - 50 + 1) + 50);
+        let x = Math.floor(Math.random()*701);
+        let y = Math.floor(Math.random()*501);
+        context.fillStyle = color;
+        context.beginPath();
+        context.rect(x, y, w, h);
+        context.closePath();
+        context.fill();
+
+        shapes.push({x: x, y: y, w: w, h: h, c: color});
+      }
+      canvas.addEventListener('click', (e) => {
+        shapes.forEach(item => {
+          context.beginPath();
+          context.rect(item.x, item.y, item.w, item.h);
+          context.closePath();
+          if(context.isPointInPath(e.offsetX, e.offsetY)){
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            shapes.forEach(k => {
+              context.fillStyle = item.c;
+              context.beginPath();
+              context.rect(k.x, k.y, k.w, k.h);
+              context.closePath();
+              context.fill();
+            });
+          }
+        });
+      });
+
+                  
+      
+ 
+      function mouse_player1(evt){
+          var rect = canvas.getBoundingClientRect(); // взима позицията на платното в документа, в случай, че то не започва от горния ляв ъгъл
+          var mouseX = evt.clientX - rect.left; // позицията на курсора по хоризонтала
+          var mouseY = evt.clientY - rect.top; // позиията на курсора по вертикала
+          return {
+              cursor_x: mouseX,
+              cursor_y: mouseY,
+          } // фунцкията връша два параметъра, cursor_x и cursor_y
+      }
+      
+    });
+  </script>
+  <style type="text/css">
+  #canvasId{
+    background: black;
+  }
+  </style>
+</head>
+<body>
+  <canvas width="800" height="600" id="canvasId"></canvas>
+</body>
+</html>

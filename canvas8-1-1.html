@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", () =>{
+            let canvas = document.getElementById('canvasId');
+            let context = canvas.getContext("2d");  
+ 
+            context.fillStyle = 'white';
+
+            context.strokeStyle = 'white';
+            // context.beginPath();
+            // context.moveTo(0, 0);
+            // context.lineTo(400, 400);
+            // context.closePath();
+            // context.stroke();
+
+            // context.translate(400, 400);
+
+            // context.strokeStyle = 'green';
+            // context.beginPath();
+            // context.moveTo(0, 0);
+            // context.lineTo(400, 400);
+            // context.closePath();
+            // context.stroke();
+
+            context.translate(400, 400);
+
+            context.beginPath();
+            context.moveTo(-400, 0);
+            context.lineTo(400, 0);
+            context.closePath();
+            context.stroke();
+
+            context.beginPath();
+            context.moveTo(0, -400);
+            context.lineTo(0, 400);
+            context.closePath();
+            context.stroke();
+
+            // context.beginPath();
+            // context.moveTo(0, 0);
+            // context.lineTo(400, 0);
+            // context.closePath();
+            // context.stroke();
+
+            // context.beginPath();
+            // context.moveTo(0, 0);
+            // context.lineTo(0, 400);
+            // context.closePath();
+            // context.stroke();
+
+            // context.beginPath();
+            // context.moveTo(0, 0);
+            // context.lineTo(400, 400);
+            // context.closePath();
+            // context.stroke();
+
+        });
+ 
+    </script>
+    <style>
+        canvas{
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <canvas width="800" height="800" id="canvasId"></canvas>
+</body>
+</html>
