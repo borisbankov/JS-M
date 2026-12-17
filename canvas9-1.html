@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        document.addEventListener('DOMContentLoaded', (e) => {
+            let canvas = document.querySelector('canvas');
+            let ctx = canvas.getContext('2d')
+            let line1 = new Path2D();
+            let line2 = new Path2D();
+            let draw = (e) => {
+                line1.lineTo(e.offsetX, e.offsetY);
+                line2.lineTo(e.offsetX+2, e.offsetY+2);
+                ctx.strokeStyle = 'black';
+                ctx.stroke(line1);
+
+                ctx.strokeStyle = 'gold';
+                ctx.stroke(line2);
+            }
+            canvas.addEventListener('mousedown', (e) => {
+                ctx.beginPath();
+                line1.moveTo(e.offsetX-1, e.offsetY-1);
+                
+                line2.moveTo(e.offsetX+1, e.offsetY+1);
+                canvas.addEventListener('mousemove', draw);
+            });
+
+            canvas.addEventListener('mouseup', (e) => {
+                ctx.closePath();
+                canvas.removeEventListener('mousemove', draw);
+            });
+        });
+    </script>
+    <style>
+        canvas{
+            border:solid 2px black;
+        }
+    </style>
+</head>
+<body>
+    <canvas width="1000" height="1000"></canvas>
+</body>
+</html>

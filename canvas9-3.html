@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function(){
+        let canvas = document.getElementById('canvasId');
+        let context = canvas.getContext("2d");  
+        let mouse;
+        
+        context.strokeStyle = 'red';
+        canvas.addEventListener('click', (e) => {
+            context.beginPath();
+            context.moveTo(e.offsetX, e.offsetY);
+
+            let oppositeX = canvas.width - e.offsetX, oppositeY = canvas.height - e.offsetY;
+            context.lineTo(oppositeX, oppositeY);
+            context.closePath();
+            context.stroke();
+
+            let oppositeX2 = canvas.width - e.offsetX, oppositeY2 = e.offsetY;
+            let oppositeX3 = e.offsetX, oppositeY3 = canvas.height - e.offsetY;
+            context.beginPath();
+            context.moveTo(oppositeX2, oppositeY2);
+            context.lineTo(oppositeX3, oppositeY3);
+            context.closePath();
+            context.stroke();
+        });
+    });
+ 
+    const mousePlayer1 = (e) => {
+      return {
+        x: e.layerX,
+        y: e.layerY,
+      }
+    }
+</script>
+<style>
+    canvas{
+        background-color: black;
+    }
+</style>
+</head>
+<body>
+  <canvas width="800" height="800" id="canvasId"></canvas>
+</body>
+</html>

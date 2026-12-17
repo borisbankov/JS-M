@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>canvas</title>
+  <style>
+    canvas {
+      background: black;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="800" height="800"></canvas>
+ 
+  <script>
+    const canvas = document.querySelector('canvas');
+    const context = canvas.getContext("2d");
+ 
+    context.fillStyle = 'white';
+    for(var i = 0; i < 28; i++){
+      for(var j = 0; j < 8; j++) {
+        let offset = i % 2 != 0 ? 50 : 0;
+        context.beginPath();
+        context.moveTo(30 + j*100 + offset, 5 + 28.5 * i);
+        context.lineTo(15 + j*100 + offset, 31 + 28.5 * i);
+        context.lineTo(30 + j*100 + offset, 57 + 28.5 * i);
+        context.lineTo(60 + j*100 + offset, 57 + 28.5 * i);
+        context.lineTo(75 + j*100 + offset, 31 + 28.5 * i);
+        context.lineTo(60 + j*100 + offset, 5 + 28.5 * i);
+        context.closePath();
+        context.fill(); 
+      }
+    }
+    
+   
+          
+  </script>
+</body>
+</html>
