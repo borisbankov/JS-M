@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>canvas</title>
+  <style>
+    canvas {
+      background: black;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="600" height="400"></canvas>
+ 
+  <script>
+    const canvas = document.querySelector('canvas');
+    const context = canvas.getContext("2d");
+    const rectangles = [
+      { h: 240, color: 'red' },
+      { h: 150, color: 'blue' },
+      { h: 160, color: 'green' },
+      { h: 130, color: 'yellow' },
+      { h: 55, color: 'purple' },
+      { h: 245, color: 'orange' },
+      { h: 135, color: 'cyan' },
+      { h: 150, color: 'pink' },
+      { h: 40, color: 'brown' },
+      { h: 165, color: 'gray' },
+      { h: 225, color: 'magenta' },
+      { h: 260, color: 'lime' }
+    ];
+
+    context.fillStyle = 'red';
+    // context.fillRect(0, 0, 40, 240);
+    // context.fillRect(0, canvas.height, 40, -240);
+    // context.fillRect(0, canvas.height - 240, 40, 240);
+
+    rectangles.forEach((shape, index) => {
+        context.fillStyle = shape.color;
+        context.fillRect(40*(1 + index), canvas.height - shape.h, 40, shape.h);
+    });
+
+    canvas.addEventListener('click', (e) => {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+
+      rectangles.forEach((shape, index) => {
+        context.strokeStyle = shape.color;
+
+        context.beginPath();
+        if(index == 0) {
+          context.moveTo(40, canvas.height);
+        } else {
+          context.moveTo(20 + 40*index, canvas.height - rectangles[index-1].h);
+        }
+        
+        context.lineTo(20 + 40*(1 + index), canvas.height - shape.h);
+
+        context.closePath();
+
+        context.stroke();
+      });
+      
+    });
+
+    canvas.addEventListener('dblclick', (e) => {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      rectangles.forEach((shape, index) => {
+        context.fillStyle = shape.color;
+        context.beginPath();
+        context.arc(20 + 40*(1 + index), canvas.height - shape.h, 20, 0, Math.PI*2);
+        context.closePath();
+        context.fill();
+      });
+    });
+
+
+  </script>
+</body>
+</html>

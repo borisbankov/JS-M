@@ -16,24 +16,48 @@
   <script>
     const canvas = document.querySelector('canvas');
     const context = canvas.getContext("2d");
- 
+    let shapes = [];
+
     context.fillStyle = 'white';
     for(var i = 0; i < 28; i++){
       for(var j = 0; j < 8; j++) {
         let offset = i % 2 != 0 ? 50 : 0;
+        let path = new Path2D();
+
         context.beginPath();
-        context.moveTo(30 + j*100 + offset, 5 + 28.5 * i);
-        context.lineTo(15 + j*100 + offset, 31 + 28.5 * i);
-        context.lineTo(30 + j*100 + offset, 57 + 28.5 * i);
-        context.lineTo(60 + j*100 + offset, 57 + 28.5 * i);
-        context.lineTo(75 + j*100 + offset, 31 + 28.5 * i);
-        context.lineTo(60 + j*100 + offset, 5 + 28.5 * i);
+        path.moveTo(30 + j*100 + offset, 5 + 28.5 * i);
+        path.lineTo(15 + j*100 + offset, 31 + 28.5 * i);
+        path.lineTo(30 + j*100 + offset, 57 + 28.5 * i);
+        path.lineTo(60 + j*100 + offset, 57 + 28.5 * i);
+        path.lineTo(75 + j*100 + offset, 31 + 28.5 * i);
+        path.lineTo(60 + j*100 + offset, 5 + 28.5 * i);
+
         context.closePath();
-        context.fill(); 
+        context.fill(path);
+        shapes.push(path); 
+        // 1 performance heavy
+        // canvas.addEventListener('mousemove', (e) => {
+        //   console.log(1);
+        //     if(context.isPointInPath(path, e.offsetX, e.offsetY)){
+        //       context.fillStyle = `rgb( ${Math.floor(Math.random()*(255 - 50 + 1) + 50)},  
+        //                         ${Math.floor(Math.random()*(255 - 50 + 1) + 50)}, 
+        //                         ${Math.floor(Math.random()*(255 - 50 + 1) + 50)})`;
+        //       context.fill(path);
+        //     }
+         
+        // });
       }
     }
-    
-   
+    console.log(shapes);
+    canvas.addEventListener('mousemove', (e) => {
+      console.log(1);
+      shapes.forEach(path => {
+        if(context.isPointInPath(path, e.offsetX, e.offsetY)){
+          context.fillStyle = 'red';
+          context.fill(path);
+        }
+      });
+    });
           
   </script>
 </body>

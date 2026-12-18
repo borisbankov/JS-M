@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        canvas{
+            background-color: black;
+        }
+    </style>
+    <!-- разработете приложение, в което при натискане на бутони се рисуват квадрати с размери 25px дължина на страната, координатите започват от 0,0 и стигат до 600,600 на последния квадрат, докато цветовете се зареждат от съответния файл. Рисуването на фигури се извършва по колони, т.е. първите 25 цвята са за квадратите с x = 0 и y, който се увеличава от 0 до 600, следващите 25 за x = 25 и y, който се увеличава от 0 до 600 и т.н. Адресите на JSON файловете са: https://deepcloud.eu/data-1.json, /data-2.json, /data-3.json, /data-4.json, /data-5.json -->
+    <title>Document</title>
+    <script>
+         document.addEventListener('DOMContentLoaded', () => {
+            let canvas = document.querySelector('canvas');
+            let context = canvas.getContext('2d');
+            fetch('https://deepcloud.eu/data-5.json')
+            .then(r => r.json())
+            .then(data => {
+                for(let i = 0; i < 25; i++){
+                    for(let j = 0; j < 25; j++){
+                        context.fillStyle = data[i*25 + j];
+                        context.fillRect(i*25, j*25, 25, 25);
+                    }
+                    
+                }
+
+            });
+                
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <canvas width="625" height="625"></canvas>
+            </div>
+            <div class="col">
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <a href="" class="btn btn-primary" data-canvas="1">Load Canvas 1</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="" class="btn btn-primary" data-canvas="2">Load Canvas 2</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="" class="btn btn-primary" data-canvas="3">Load Canvas 3</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="" class="btn btn-primary" data-canvas="4">Load Canvas 4</a>
+                    </li>
+                    <li class="list-group-item">
+                        <a href="" class="btn btn-primary" data-canvas="5">Load Canvas 5</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
